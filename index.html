@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Good Currency | FireflyTheory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Rundeck Texture is not on Google Fonts. Put the font file next to this page
+     (fonts/RundeckTexture.woff2 or .ttf) and it will load; otherwise Fredoka is used. */
+  @font-face {
+    font-family: "Rundeck Texture";
+    src: local("Rundeck Texture"), local("RundeckTexture"),
+         url("fonts/RundeckTexture.woff2") format("woff2"),
+         url("fonts/RundeckTexture.ttf") format("truetype");
+    font-display: swap;
+  }
+
+  :root {
+    --navy: #35435c;
+    --red: #9e231f;
+    --blush: #fbe6e3;
+    --bg: #ffffff;
+    --display: "Rundeck Texture", "Fredoka", system-ui, sans-serif;
+    --body: "Fredoka", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--navy);
+    font-family: var(--body);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Top nav */
+  .nav {
+    padding: 1.25rem clamp(1.25rem, 5vw, 3.5rem);
+    border-bottom: 2px solid var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.05rem;
+  }
+  .nav strong { font-weight: 600; }
+  .spark {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--red);
+    animation: glow 2.8s ease-in-out infinite;
+    flex: none;
+  }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(158, 35, 31, .45); opacity: 1; }
+    50%      { box-shadow: 0 0 0 9px rgba(158, 35, 31, 0); opacity: .55; }
+  }
+
+  /* Main */
+  main {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 3rem clamp(1.25rem, 5vw, 3.5rem) 4rem;
+    text-align: center;
+  }
+  .wrap { width: 100%; max-width: 46rem; }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    color: var(--navy);
+    font-size: clamp(2.5rem, 8vw, 4.75rem);
+    line-height: 1.05;
+    margin: 0 0 2rem;
+  }
+  p {
+    color: var(--red);
+    font-weight: 600;
+    font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+    line-height: 1.4;
+    margin: 0 0 1.75rem;
+  }
+  p.ask { margin-top: 2.75rem; }
+
+  /* Form: hand-drawn field with an offset blush fill */
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  label { position: absolute; left: -9999px; }
+  .field {
+    position: relative;
+    width: min(100%, 22rem);
+  }
+  .field::before {
+    content: "";
+    position: absolute;
+    inset: 5px -6px -7px 6px;
+    background: var(--blush);
+    border-radius: 18px 22px 16px 24px / 22px 16px 24px 18px;
+    z-index: 0;
+  }
+  input[type="email"] {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    font: inherit;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--red);
+    background: transparent;
+    border: 3px solid rgba(158, 35, 31, .45);
+    border-radius: 16px 20px 14px 22px / 20px 14px 22px 16px;
+    padding: 1rem 1.25rem;
+    text-align: center;
+  }
+  input[type="email"]::placeholder { color: rgba(158, 35, 31, .5); }
+  button {
+    font: inherit;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #fff;
+    background: var(--red);
+    border: 3px solid var(--red);
+    border-radius: 16px 20px 14px 22px / 20px 14px 22px 16px;
+    padding: 0.7rem 1.75rem;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  button:hover { background: #fff; color: var(--red); }
+  button:disabled { opacity: .6; cursor: progress; }
+  input:focus-visible, button:focus-visible, a:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 4px;
+  }
+  .hp { position: absolute; left: -9999px; height: 0; width: 0; opacity: 0; }
+
+  .status { min-height: 1.6rem; margin: 1.25rem 0 0; font-size: 1.1rem; font-weight: 500; }
+  .status.ok { color: var(--navy); }
+  .status.err { color: var(--red); }
+
+  /* Footer */
+  footer {
+    padding: 1.25rem clamp(1.25rem, 5vw, 3.5rem);
+    border-top: 2px solid var(--navy);
+    font-size: 0.95rem;
+  }
+  footer a { color: var(--red); text-underline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spark { animation: none; }
+    button { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <span class="spark" aria-hidden="true"></span>
+  <span>An initiative by <strong>FireflyTheory</strong></span>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>The Good Currency</h1>
+
+    <p>What if doing good became the most valuable currency?</p>
+
+    <p>Every organ donation pledge becomes a currency for a meaningful exchange. One that could give someone a second chance at life, while giving you the chance to take home something you truly value.</p>
+
+    <p class="ask">Leave us your email ID. We’ll send you a simple guide to completing your pledge or just stay connected to get regular updates on the project.</p>
+
+    <form id="signup" novalidate>
+      <label for="email">Email ID</label>
+      <div class="field">
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email"
+               placeholder="name@example.com" required>
+      </div>
+      <!-- honeypot: real people never fill this in -->
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" id="btn">Submit</button>
+    </form>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </div>
+</main>
+
+<footer>
+  Contact: <a href="mailto:fireflytheoryofficial@gmail.com">fireflytheoryofficial@gmail.com</a>
+</footer>
+
+<script>
+  // Paste your Google Apps Script Web App URL here (ends in /exec)
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwtsiJCJRHrbG3rqnijFZZxLj6Ge09sq4N1s4ANqGupmi_Lg4jERS4gtKpfJYn0FDRv/exec";
+
+  const form = document.getElementById("signup");
+  const input = document.getElementById("email");
+  const btn = document.getElementById("btn");
+  const statusEl = document.getElementById("status");
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function say(msg, cls) {
+    statusEl.textContent = msg;
+    statusEl.className = "status " + (cls || "");
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = input.value.trim();
+
+    if (!EMAIL_RE.test(email)) {
+      say("Enter a valid email ID, like name@example.com.", "err");
+      input.focus();
+      return;
+    }
+    if (form.website.value) return; // bot
+
+    if (SCRIPT_URL.startsWith("PASTE_")) {
+      say("The sheet isn’t connected yet. Add the Web App URL in index.html.", "err");
+      return;
+    }
+
+    btn.disabled = true;
+    say("Saving…");
+    try {
+      // no-cors: Apps Script doesn't send CORS headers, so the reply can't be read.
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: new URLSearchParams({ email })
+      });
+      say("Thank you. We’ll be in touch.", "ok");
+      form.reset();
+    } catch (err) {
+      say("Couldn’t save your email. Check your connection and try again.", "err");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
