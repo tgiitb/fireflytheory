@@ -9,11 +9,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* Rundeck Texture is not on Google Fonts. Put the font file next to this page
-     (fonts/RundeckTexture.woff2 or .ttf) and it will load; otherwise Fredoka is used. */
+     (fonts/RundeckTexture.woff2, .woff, .otf or .ttf) and it will load; otherwise Fredoka is used. */
   @font-face {
     font-family: "Rundeck Texture";
     src: local("Rundeck Texture"), local("RundeckTexture"),
          url("fonts/RundeckTexture.woff2") format("woff2"),
+         url("fonts/RundeckTexture.woff") format("woff"),
+         url("fonts/RundeckTexture.otf") format("opentype"),
          url("fonts/RundeckTexture.ttf") format("truetype");
     font-display: swap;
   }
@@ -196,7 +198,7 @@
 
 <script>
   // Paste your Google Apps Script Web App URL here (ends in /exec)
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwtsiJCJRHrbG3rqnijFZZxLj6Ge09sq4N1s4ANqGupmi_Lg4jERS4gtKpfJYn0FDRv/exec";
+  const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
 
   const form = document.getElementById("signup");
   const input = document.getElementById("email");
